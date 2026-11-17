@@ -4,6 +4,7 @@
 import { S, save } from "./store.js";
 import { $, $$, esc, ic, haptic, beep, toast, selectIn, indicate, openSheet, closeSheet } from "./ui.js";
 import { BY, lastSets } from "./data.js";
+import { MBY } from "./body.js";
 import { warmupSets } from "./calc.js";
 import { setTop, go, fillIll } from "./main.js";
 import * as T from "./train.js";
@@ -147,22 +148,46 @@ function play(q, back, replace = false) {
   load().then(player);
 }
 const stopT = () => { clearInterval(iv); iv = null; running = false; };
-addEventListener("hashchange", () => { if (!location.hash.startsWith("#/warmup/play")) stopT(); });
+addEventListener("hashchange", () => { if (!location.hash.startsWith("#/warmup/play")) { stopT(); dispose3d(); } });
 
 const sec = (t) => String(t || "0").split(":").reduce((a, x) => a * 60 + +x, 0);
 const ytId = (u) => (String(u).match(/[?&]v=([\w-]{11})/) || String(u).match(/youtu\.be\/([\w-]{11})/) || [])[1];
+/* visual modes per drill: real video, 3D body (painted muscles, front/side/back, motion when an exact one exists), figure */
+let wmode = null, v3d = null, v3dView = "front";
+const dispose3d = () => { try { v3d?.dispose(); } catch {} v3d = null; };
+const modes = (d) => [d.clip?.file || (d.clip?.q && ytId(d.clip.q)) ? "video" : null, "3d", d.fig ? "fig" : null].filter(Boolean);
+const MODE_L = { video: "Video", "3d": "3D", fig: "Figure" };
+let viewFor = null; // drill whose 3D angle was picked; the angle resets when the move changes
+const bestView = (d) => { if (d.move) return "side"; const p = d.muscles?.primary || []; return p.filter((k) => MBY[k]?.view === "back").length > p.length / 2 ? "back" : "front"; };
 function visual(d) {
-  if (d.fig) return `<img class="wfig" src="media/figures/${esc(d.fig)}.webp" alt="">`;
-  if (d.clip?.file) return `<video class="wclip" src="media/clips/${esc(d.clip.file)}" autoplay muted loop playsinline preload="metadata"></video>
+  if (viewFor !== d) { viewFor = d; v3dView = bestView(d); }
+  const ms = modes(d), m = ms.includes(wmode) ? wmode : ms[0];
+  const seg = ms.length > 1 ? `<div class="seg sm wmode" id="wpMode">${ms.map((k) => `<button data-m="${k}" class="${k === m ? "on" : ""}">${MODE_L[k]}</button>`).join("")}</div>` : "";
+  let body;
+  if (m === "3d") body = `<div class="v3d" id="wp3d"><span class="v3d-load muted small">Loading 3D…</span></div>
+    <div class="w3dbar"><div class="seg sm" id="wp3dv">${["front", "side", "back"].map((k) => `<button data-v="${k}" class="${v3dView === k ? "on" : ""}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div></div>`;
+  else if (m === "fig") body = `<img class="wfig" src="media/figures/${esc(d.fig)}.webp" alt="">`;
+  else if (d.clip?.file) body = `<video class="wclip" src="media/clips/${esc(d.clip.file)}" autoplay muted loop playsinline preload="metadata"></video>
     <a class="wcred" href="${esc(d.clip.q)}" target="_blank" rel="noopener">${ic("yt", "xs")} ${esc(d.clip.by || "Original")}</a>`;
-  if (d.clip?.q && ytId(d.clip.q)) return `<div class="ill wfill" data-ill="warmup"></div>
-    <button class="btn sm wdemo" id="wpDemo">${ic("play", "sm")} Watch demo · ${esc(d.clip.by || "")}</button>`;
-  return `<div class="ill wfill" data-ill="warmup"></div>`;
+  else body = `<div class="ill wfill" data-ill="warmup"></div><button class="btn sm wdemo" id="wpDemo">${ic("play", "sm")} Watch demo · ${esc(d.clip.by || "")}</button>`;
+  return { html: seg + body, mode: m };
 }
+function wireVisual(d, mode, redraw) {
+  dispose3d();
+  const ms = $("#wpMode"); if (ms) ms.onclick = (e) => { const b = e.target.closest("button"); if (!b || b.classList.contains("on")) return; haptic(); wmode = b.dataset.m; redraw(); };
+  if (mode !== "3d") return;
+  const box = $("#wp3d");
+  import("./view3d.js").then((m) => m.mount3d(box, { primary: d.muscles?.primary || [], secondary: d.muscles?.secondary || [], move: d.move || null, view: v3dView }))
+    .then((c) => { if (!box.isConnected) return c.dispose(); v3d = c; $(".v3d-load", box)?.remove(); })
+    .catch(() => { box.innerHTML = `<span class="v3d-load muted small">3D view is not available on this device.</span>`; });
+  $("#wp3dv").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; v3dView = b.dataset.v; selectIn(b); v3d?.setView(v3dView); haptic(); };
+}
+const muscleLine = (d) => { const n = (k) => MBY[k]?.name || k, p = d.muscles?.primary || [], s2 = d.muscles?.secondary || [];
+  return p.length ? `<div class="wmus">${ic("body", "xs")}<span><b>${esc(p.map(n).join(", "))}</b>${s2.length ? ` · ${esc(s2.map(n).join(", "))}` : ""}</span></div>` : ""; };
 /** Plays only the drill's segment of the expert's video (credited, links to the original). */
 function demo(d) {
   const id = ytId(d.clip.q), s = sec(d.clip.start), e = sec(d.clip.end);
-  $(".wvis").innerHTML = `<iframe class="wclip" src="https://www.youtube-nocookie.com/embed/${id}?start=${s}${e > s ? `&end=${e}` : ""}&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="${esc(d.clip.by || "Demo")}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  $("#wpVis").innerHTML = `<iframe class="wclip" src="https://www.youtube-nocookie.com/embed/${id}?start=${s}${e > s ? `&end=${e}` : ""}&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="${esc(d.clip.by || "Demo")}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     <a class="wcred" href="https://www.youtube.com/watch?v=${id}&t=${s}s" target="_blank" rel="noopener">${ic("yt", "xs")} ${esc(d.clip.by || "Original")}</a>`;
 }
 function player(w) {
@@ -172,8 +197,9 @@ function player(w) {
   const R = 46, CC = 2 * Math.PI * R;
   view().innerHTML = `<div class="qprog"><i style="width:${(q.i / n) * 100}%"></i></div>
     <div class="row between dim tiny" style="margin:8px 0 10px"><span>Move ${q.i + 1} of ${n}</span><span id="wpLeft"></span></div>
-    <div class="wplay"><div class="wvis">${visual(d)}</div>
+    <div class="wplay"><div class="wvis" id="wpVis"></div>
       <div class="winfo"><h2 class="qt" style="margin:0">${esc(L(d.name))}</h2>
+        ${muscleLine(d)}
         <div class="wcue">${esc(L(d.reps) || L(d.cue))}</div>
         <div class="muted small">${esc(L(d.how))}${L(d.reps) && L(d.cue) ? ` <b>${esc(L(d.cue))}</b>` : ""}</div>
         <div class="wctl"><div class="ringwrap sm"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="${R}"/><circle class="fill" id="wpF" cx="50" cy="50" r="${R}" stroke-dasharray="${CC}" stroke-dashoffset="0"/></svg><div class="big num" id="wpT"></div></div>
@@ -181,6 +207,9 @@ function player(w) {
             <button class="btn lg primary" id="wpGo" style="min-width:130px"></button>
             <button class="iconbtn filled fwd" id="wpNext" aria-label="${q.i < n - 1 ? "Next" : "Finish"}">${ic("back")}</button></div></div></div></div>
     ${q.i === n - 1 && !q.cool ? `<div class="dim small" style="text-align:center;margin-top:10px">Next: ramp-up sets on your first exercise.</div>` : ""}`;
+  const drawVis = () => { const v = visual(d); $("#wpVis").innerHTML = v.html; fillIll($("#wpVis")); indicate($("#wpVis")); wireVisual(d, v.mode, drawVis);
+    const dm = $("#wpDemo"); if (dm) dm.onclick = () => { haptic(); if (!navigator.onLine) return toast("Demo needs internet"); demo(d); }; };
+  drawVis();
   fillIll(view());
   left = it.secs; const draw = () => {
     const s = Math.max(0, Math.ceil(left)); const t = $("#wpT"); if (!t) return stopT();
@@ -192,7 +221,6 @@ function player(w) {
   const tick = () => { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; stopT(); draw(); beep([[660, .1], [880, .18]]); haptic("success"); return next(); } if (left <= 3.2 && left > 3) beep([[520, .06]], .1); draw(); };
   const start = () => { endAt = Date.now() + left * 1000; running = true; clearInterval(iv); iv = setInterval(tick, 200); draw(); };
   const next = () => { stopT(); if (q.i < n - 1) { q.i++; player(w); } else finish(w); };
-  const dm = $("#wpDemo"); if (dm) dm.onclick = () => { haptic(); if (!navigator.onLine) return toast("Demo needs internet"); demo(d); };
   $("#wpGo").onclick = () => { haptic(); running ? (stopT(), draw()) : start(); };
   $("#wpNext").onclick = () => { haptic(); next(); };
   $("#wpPrev").onclick = () => { haptic(); stopT(); if (q.i) { q.i--; player(w); } };
@@ -202,7 +230,7 @@ function player(w) {
 }
 
 function finish(w) {
-  const q = Q; stopT(); haptic("success");
+  const q = Q; stopT(); dispose3d(); haptic("success");
   if (S.active && q.back === "#/session") { S.active.warmed = true; save("active"); }
   const u = S.settings.unit;
   // ramp-up for the first exercise of the workout, from the last weight used

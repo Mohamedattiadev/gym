@@ -90,7 +90,8 @@
       "reps": null,
       "fig": "0798",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["quads", "glutes"], "secondary": ["hamstrings", "calves"]}
     },
     "incline-walk": {
       "name": {"en": "Incline walk", "tr": "Eğimli yürüyüş", "ar": "مشي على مرتفع"},
@@ -100,7 +101,8 @@
       "reps": null,
       "fig": null,
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["glutes", "calves"], "secondary": ["hamstrings", "quads"]}
     },
     "easy-row": {
       "name": {"en": "Easy rowing", "tr": "Hafif kürek", "ar": "تجديف خفيف"},
@@ -110,7 +112,8 @@
       "reps": null,
       "fig": "pulse-0011",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["lats", "upper-back", "quads"], "secondary": ["glutes", "hamstrings", "biceps"]}
     },
     "jumping-jacks": {
       "name": {"en": "Jumping jacks", "tr": "Jumping jack", "ar": "القفز مع فتح الذراعين"},
@@ -120,7 +123,9 @@
       "reps": null,
       "fig": "3224",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["calves", "delt-side"], "secondary": ["glutes", "adductors"]},
+      "move": "jumping_jack"
     },
     "jump-rope": {
       "name": {"en": "Jump rope", "tr": "İp atlama", "ar": "نط الحبل"},
@@ -130,7 +135,8 @@
       "reps": null,
       "fig": "2612",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["calves"], "secondary": ["shins", "forearms"]}
     },
     "arm-circles": {
       "name": {"en": "Arm circles", "tr": "Kol çevirme", "ar": "دوائر الذراعين"},
@@ -140,7 +146,8 @@
       "reps": {"en": "10-12 each way", "tr": "Her yöne 10-12", "ar": "10-12 في كل اتجاه"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "7:22", "end": "7:27", "by": "Jeff Nippard", "file": "arm-circles.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["delt-side", "delt-front"], "secondary": ["delt-rear", "traps"]}
     },
     "arm-swings": {
       "name": {"en": "Arm swings", "tr": "Kol savurma", "ar": "أرجحة الذراعين"},
@@ -150,7 +157,8 @@
       "reps": {"en": "10-12 reps", "tr": "10-12 tekrar", "ar": "10-12 تكرارًا"},
       "fig": "1167",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["chest", "delt-front"], "secondary": ["delt-rear", "upper-back"]}
     },
     "band-pull-apart": {
       "name": {"en": "Band pull-apart", "tr": "Bant açma", "ar": "شد الشريط للجانبين"},
@@ -160,7 +168,8 @@
       "reps": {"en": "12-15 reps", "tr": "12-15 tekrar", "ar": "12-15 تكرارًا"},
       "fig": "0993",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["delt-rear", "upper-back"], "secondary": ["traps"]}
     },
     "band-face-pull": {
       "name": {"en": "Band face pull", "tr": "Bantla face pull", "ar": "سحب الشريط نحو الوجه"},
@@ -170,7 +179,8 @@
       "reps": {"en": "10-12 reps", "tr": "10-12 tekrar", "ar": "10-12 تكرارًا"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "7:39", "end": "7:44", "by": "Jeff Nippard", "file": "band-face-pull.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["delt-rear", "upper-back"], "secondary": ["traps", "biceps"]}
     },
     "wall-slides": {
       "name": {"en": "Wall slides", "tr": "Duvar kaydırma", "ar": "انزلاق الذراعين على الحائط"},
@@ -180,7 +190,8 @@
       "reps": {"en": "8-10 reps", "tr": "8-10 tekrar", "ar": "8-10 تكرارات"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "7:45", "end": "7:51", "by": "Jeff Nippard", "file": "wall-slides.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["traps", "upper-back"], "secondary": ["delt-side", "delt-rear"]}
     },
     "scap-push-up": {
       "name": {"en": "Scap push-up", "tr": "Kürek kemiği şınavı", "ar": "ضغط لوحي الكتف"},
@@ -190,7 +201,8 @@
       "reps": {"en": "10-12 reps", "tr": "10-12 tekrar", "ar": "10-12 تكرارًا"},
       "fig": "3021",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["chest", "upper-back"], "secondary": ["delt-front", "abs"]}
     },
     "wrist-circles": {
       "name": {"en": "Wrist circles", "tr": "Bilek çevirme", "ar": "دوائر الرسغين"},
@@ -200,7 +212,8 @@
       "reps": {"en": "10 each way", "tr": "Her yöne 10", "ar": "10 في كل اتجاه"},
       "fig": "1428",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["forearms"], "secondary": []}
     },
     "easy-arm-pump": {
       "name": {"en": "Light curls and pushdowns", "tr": "Hafif curl ve pushdown", "ar": "ثني ودفع خفيف للذراعين"},
@@ -210,7 +223,8 @@
       "reps": {"en": "15-20 each", "tr": "Her biri 15-20", "ar": "15-20 لكل تمرين"},
       "fig": null,
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["biceps", "triceps"], "secondary": ["forearms"]}
     },
     "cat-camel": {
       "name": {"en": "Cat-camel", "tr": "Kedi-deve", "ar": "القطة والجمل"},
@@ -220,7 +234,8 @@
       "reps": {"en": "8-10 reps", "tr": "8-10 tekrar", "ar": "8-10 تكرارات"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=4CvjRT5LMgI", "start": "0:31", "end": "0:46", "by": "Squat University", "file": "cat-camel.mp4"},
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["lower-back", "abs"], "secondary": ["upper-back"]}
     },
     "worlds-greatest-stretch": {
       "name": {"en": "World's greatest stretch", "tr": "Dünyanın en iyi esneme hareketi", "ar": "أعظم تمرين إطالة"},
@@ -230,7 +245,8 @@
       "reps": {"en": "5 each side", "tr": "Her taraf 5", "ar": "5 لكل جهة"},
       "fig": "1604",
       "clip": null,
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["glutes", "hamstrings", "adductors"], "secondary": ["quads", "obliques", "upper-back"]}
     },
     "inchworm": {
       "name": {"en": "Inchworm", "tr": "Tırtıl yürüyüşü", "ar": "دودة القياس"},
@@ -240,7 +256,8 @@
       "reps": {"en": "5 reps", "tr": "5 tekrar", "ar": "5 تكرارات"},
       "fig": "1471",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["hamstrings", "abs"], "secondary": ["delt-front", "chest", "calves"]}
     },
     "leg-swings": {
       "name": {"en": "Leg swings", "tr": "Bacak savurma", "ar": "أرجحة الساق"},
@@ -250,7 +267,8 @@
       "reps": {"en": "10-12 each way, each leg", "tr": "Her bacak, her yöne 10-12", "ar": "10-12 في كل اتجاه لكل ساق"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "4:14", "end": "4:25", "by": "Jeff Nippard", "file": "leg-swings.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["hamstrings", "adductors"], "secondary": ["glutes", "quads"]}
     },
     "bodyweight-squat": {
       "name": {"en": "Bodyweight squat", "tr": "Vücut ağırlığıyla squat", "ar": "سكوات بوزن الجسم"},
@@ -260,7 +278,9 @@
       "reps": {"en": "10-15 reps", "tr": "10-15 tekrar", "ar": "10-15 تكرارًا"},
       "fig": "3533",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["quads", "glutes"], "secondary": ["adductors", "hamstrings"]},
+      "move": "squat"
     },
     "squat-and-reach": {
       "name": {"en": "Squat and reach", "tr": "Squat ve uzanma", "ar": "سكوات مع مدّ الذراع"},
@@ -270,7 +290,8 @@
       "reps": {"en": "4 each side", "tr": "Her taraf 4", "ar": "4 لكل جهة"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "4:54", "end": "5:10", "by": "Jeff Nippard", "file": "squat-and-reach.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["adductors", "glutes"], "secondary": ["upper-back", "quads"]}
     },
     "walking-lunge": {
       "name": {"en": "Walking lunges", "tr": "Yürüyen lunge", "ar": "الطعن مع المشي"},
@@ -280,7 +301,9 @@
       "reps": {"en": "5 each side", "tr": "Her taraf 5", "ar": "5 لكل جهة"},
       "fig": "1460",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["quads", "glutes"], "secondary": ["hamstrings", "adductors"]},
+      "move": "lunge"
     },
     "goblet-squat-hold": {
       "name": {"en": "Goblet squat hold", "tr": "Goblet squat bekleme", "ar": "ثبات في سكوات الكأس"},
@@ -290,7 +313,8 @@
       "reps": null,
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=pCEpcIo-O4I", "start": "1:30", "end": "1:55", "by": "Squat University", "file": "goblet-squat-hold.mp4"},
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["quads", "adductors", "glutes"], "secondary": ["abs", "upper-back"]}
     },
     "hip-airplane": {
       "name": {"en": "Hip airplane", "tr": "Kalça uçağı", "ar": "طائرة الورك"},
@@ -300,7 +324,8 @@
       "reps": {"en": "5 each side", "tr": "Her taraf 5", "ar": "5 لكل جهة"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=9V8oGt2hfCI", "start": "1:15", "end": "1:40", "by": "Squat University", "file": "hip-airplane.mp4"},
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["glutes"], "secondary": ["hamstrings", "obliques", "adductors"]}
     },
     "cossack-squat": {
       "name": {"en": "Cossack squat", "tr": "Kazak squat", "ar": "سكوات القوزاق"},
@@ -310,7 +335,8 @@
       "reps": {"en": "5 each side", "tr": "Her taraf 5", "ar": "5 لكل جهة"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "5:10", "end": "5:23", "by": "Jeff Nippard", "file": "cossack-squat.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["adductors", "quads"], "secondary": ["glutes", "hamstrings"]}
     },
     "glute-bridge": {
       "name": {"en": "Glute bridge", "tr": "Glute köprü", "ar": "جسر الألوية"},
@@ -320,7 +346,9 @@
       "reps": {"en": "10-12 reps", "tr": "10-12 tekrar", "ar": "10-12 تكرارًا"},
       "fig": "3013",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["glutes"], "secondary": ["hamstrings", "lower-back"]},
+      "move": "glute_bridge"
     },
     "knee-to-wall": {
       "name": {"en": "Knee to wall", "tr": "Diz duvara", "ar": "الركبة إلى الحائط"},
@@ -330,7 +358,8 @@
       "reps": {"en": "10 each side", "tr": "Her taraf 10", "ar": "10 لكل جهة"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=IikP_teeLkI", "start": "1:08", "end": "1:26", "by": "Squat University", "file": "knee-to-wall.mp4"},
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["calves"], "secondary": ["shins"]}
     },
     "ankle-circles": {
       "name": {"en": "Ankle circles", "tr": "Ayak bileği çevirme", "ar": "دوائر الكاحل"},
@@ -340,7 +369,8 @@
       "reps": {"en": "10 each way, each foot", "tr": "Her ayak, her yöne 10", "ar": "10 في كل اتجاه لكل قدم"},
       "fig": "1368",
       "clip": null,
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["calves", "shins"], "secondary": []}
     },
     "slow-calf-raises": {
       "name": {"en": "Slow calf raises", "tr": "Yavaş baldır kaldırma", "ar": "رفع السمانة ببطء"},
@@ -350,7 +380,9 @@
       "reps": {"en": "10-12 reps", "tr": "10-12 tekrar", "ar": "10-12 تكرارًا"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=E81GN-3A8XM", "start": "5:30", "end": "5:36", "by": "Jeff Nippard", "file": "slow-calf-raises.mp4"},
-      "src": "jeff"
+      "src": "jeff",
+      "muscles": {"primary": ["calves"], "secondary": []},
+      "move": "calf_raise"
     },
     "dead-bug": {
       "name": {"en": "Dead bug", "tr": "Dead bug", "ar": "الحشرة الميتة"},
@@ -360,7 +392,8 @@
       "reps": {"en": "6 each side", "tr": "Her taraf 6", "ar": "6 لكل جهة"},
       "fig": "0276",
       "clip": null,
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["abs"], "secondary": ["obliques"]}
     },
     "bird-dog": {
       "name": {"en": "Bird dog", "tr": "Bird dog", "ar": "الطائر والكلب"},
@@ -370,7 +403,8 @@
       "reps": {"en": "5 each side", "tr": "Her taraf 5", "ar": "5 لكل جهة"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=2_e4I-brfqs", "start": "5:05", "end": "5:27", "by": "Squat University", "file": "bird-dog.mp4"},
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["lower-back", "glutes"], "secondary": ["abs", "delt-front"]}
     },
     "doorway-chest-stretch": {
       "name": {"en": "Doorway chest stretch", "tr": "Kapı aralığında göğüs esnemesi", "ar": "إطالة الصدر عند الباب"},
@@ -380,7 +414,8 @@
       "reps": null,
       "fig": null,
       "clip": null,
-      "src": "rp"
+      "src": "rp",
+      "muscles": {"primary": ["chest", "delt-front"], "secondary": []}
     },
     "kneeling-lat-stretch": {
       "name": {"en": "Kneeling side stretch", "tr": "Dizüstü yan esneme", "ar": "إطالة جانبية على الركبتين"},
@@ -390,7 +425,8 @@
       "reps": null,
       "fig": "1346",
       "clip": null,
-      "src": "rp"
+      "src": "rp",
+      "muscles": {"primary": ["lats", "obliques"], "secondary": []}
     },
     "hip-flexor-stretch": {
       "name": {"en": "Kneeling hip flexor stretch", "tr": "Dizüstü kalça fleksör esnemesi", "ar": "إطالة مثنيات الورك على الركبة"},
@@ -400,7 +436,8 @@
       "reps": {"en": "30 s each side", "tr": "Her taraf 30 sn", "ar": "30 ثانية لكل جهة"},
       "fig": null,
       "clip": {"q": "https://www.youtube.com/watch?v=9V8oGt2hfCI", "start": "3:38", "end": "3:56", "by": "Squat University", "file": "hip-flexor-stretch.mp4"},
-      "src": "squatu"
+      "src": "squatu",
+      "muscles": {"primary": ["quads"], "secondary": ["abs"]}
     },
     "hamstring-stretch": {
       "name": {"en": "Standing hamstring stretch", "tr": "Ayakta arka bacak esnemesi", "ar": "إطالة أوتار الركبة واقفًا"},
@@ -410,7 +447,8 @@
       "reps": {"en": "30 s each side", "tr": "Her taraf 30 sn", "ar": "30 ثانية لكل جهة"},
       "fig": "1511",
       "clip": null,
-      "src": "rp"
+      "src": "rp",
+      "muscles": {"primary": ["hamstrings"], "secondary": ["calves"]}
     },
     "seated-glute-stretch": {
       "name": {"en": "Seated glute stretch", "tr": "Oturarak kalça esnemesi", "ar": "إطالة الألوية جلوسًا"},
@@ -420,7 +458,8 @@
       "reps": {"en": "30 s each side", "tr": "Her taraf 30 sn", "ar": "30 ثانية لكل جهة"},
       "fig": "1424",
       "clip": null,
-      "src": "rp"
+      "src": "rp",
+      "muscles": {"primary": ["glutes"], "secondary": ["lower-back"]}
     },
     "calf-stretch-wall": {
       "name": {"en": "Wall calf stretch", "tr": "Duvarda baldır esnemesi", "ar": "إطالة السمانة على الحائط"},
@@ -430,7 +469,8 @@
       "reps": {"en": "30 s each side", "tr": "Her taraf 30 sn", "ar": "30 ثانية لكل جهة"},
       "fig": "1377",
       "clip": null,
-      "src": "rp"
+      "src": "rp",
+      "muscles": {"primary": ["calves"], "secondary": []}
     }
   }
 }
