@@ -191,6 +191,8 @@ Dropped (too much): RIR per set, Sunday check-in, exercise of the week on Home
 - Entry points: Home "Up next" → Warm up button; Train → Tools "Warm-up"; session banner "Warm up first" until the first set is done (S.active.warmed / noWarm); finish sheet → "Cool-down stretches (optional)".
 - Content `app/data/guide/warmups.json` (35 drills en/tr/ar, 7 areas, muscleArea map, sources Jeff/SBS/RP/3DMJ/Squat University). 19 drills have an exact oef figure (copied to media/figures); 13 have `clip` {q,start,end,by}.
 - Clips: yt-dlp download was blocked (YouTube 403 and the auto-mode permission check), so clips use the fallback: tap "Watch demo" → youtube-nocookie embed of only start–end + credit link. To host offline later: put `media/clips/<file>.mp4` and set `clip.file` — the player already prefers it.
+- Clips now hosted offline: media/clips/<drill>.mp4 (13, 720p except goblet-squat-hold 360p, ~18 MB; yt-dlp `player_client=web_embedded` gives 720p, `mweb` only 360p), boundaries checked frame by frame; warmups.json `clip.file` set.
+- Session "Warm-up" button per exercise → half sheet (`exerciseSheet` in warmup.js): 1-2 drills for the joints the exercise loads (looping clip/figure, tap = player with timer) + ramp-up calculator + "Add to sets". Button is highlighted (`warm-hint`) on the first exercise of its muscles in the session until a set is done.
 
 ## Notes (2026-11-17, session 7)
 - Merged `warmups` (block 20) into main, worktree removed. sw v15.

@@ -243,6 +243,12 @@ export function sessionView() {
   const wx = $("#warmX"); if (wx) wx.onclick = () => { a.noWarm = true; save("active"); $("#warmN")?.remove(); };
   wireSession();
 }
+/** First exercise of its muscles in this session, nothing done or warmed yet -> highlight its Warm-up button (Jeff: ramp up on the first exercise per muscle). */
+function warmHint(ei) {
+  const es = S.active.entries, en = es[ei], prim = BY[en.slug]?.primary || [];
+  if (!prim.length || en.sets.some((s) => s.done || s.type === "w")) return false;
+  return !es.slice(0, ei).some((p) => (BY[p.slug]?.primary || []).some((m) => prim.includes(m)));
+}
 function entryHTML(en, ei) {
   const e = BY[en.slug]; const last = lastSets(en.slug); const sug = e && last ? suggest({ ...e, repRange: parseRange(en.target) || e.repRange }, last.sets) : null; const u = S.settings.unit;
   const allDone = en.sets.length && en.sets.every((s) => s.done);
@@ -265,7 +271,7 @@ function entryHTML(en, ei) {
       <div class="stepper"><button data-a="w-" aria-label="Less weight">−</button><input data-k="w" inputmode="decimal" placeholder="${esc(s.type === "w" ? "—" : lastW(si) || "—")}" value="${esc(s.w)}" aria-label="Weight"><button data-a="w+" aria-label="More weight">+</button></div>
       <div class="stepper"><button data-a="r-" aria-label="Fewer reps">−</button><input data-k="r" inputmode="numeric" placeholder="${esc(s.type === "w" ? "—" : lastR(si) || (tr ? tr[1] : "—"))}" value="${esc(s.r)}" aria-label="Reps"><button data-a="r+" aria-label="More reps">+</button></div>
       <button class="check" data-a="done" aria-label="Set done">${ic("check")}</button></div>`; }).join("")}</div>
-    <div class="xtools"><button class="btn sm" data-a="add">${ic("plus", "sm")} Set</button><button class="btn sm" data-a="warm">${ic("flame", "sm")} Warm-up</button>
+    <div class="xtools"><button class="btn sm" data-a="add">${ic("plus", "sm")} Set</button><button class="btn sm ${warmHint(ei) ? "warm-hint" : ""}" data-a="warm">${ic("flame", "sm")} Warm-up</button>
       ${barb ? `<button class="btn sm" data-a="plates">${ic("calc", "sm")} Plates</button>` : ""}<button class="btn sm" data-a="swap">${ic("swap", "sm")} Swap</button></div>
     ${S.settings.gym && allDone && ei < S.active.entries.length - 1 ? `<button class="btn primary block big" data-a="next">Next exercise ${ic("chev", "sm")}</button>` : ""}</div>`;
 }
@@ -311,10 +317,12 @@ function wireSession() {
     if (act === "next") return gymGo(ei + 1);
     if (act === "add") { const l = en.sets.at(-1); en.sets.push({ w: l?.w || "", r: "", done: false, type: "n" }); save("active"); rerender(ei); return; }
     if (act === "warm") {
-      const work = en.sets.find((x) => x.type !== "w" && +x.w)?.w || lastSets(en.slug)?.sets[0]?.w || await askText(`Working weight (${S.settings.unit})`, { inputmode: "decimal", ok: "Add warm-up" }); if (!+work) return;
-      const ws = warmupSets(work, ex); if (!ws.length) return toast("No warm-up needed for this weight");
-      en.sets = [...ws.map((x) => ({ w: String(x.w), r: String(x.r), done: false, type: "w" })), ...en.sets.filter((x) => x.type !== "w")];
-      save("active"); rerender(ei); toast(`Added ${ws.length} warm-up sets`); return;
+      const work = en.sets.find((x) => x.type !== "w" && +x.w)?.w || lastSets(en.slug)?.sets.find((x) => x.type !== "w" && +x.w)?.w || "";
+      import("./warmup.js").then((m) => m.exerciseSheet(ex, work, (ws) => {
+        en.sets = [...ws.map((x) => ({ w: String(x.w), r: String(x.r), done: false, type: "w" })), ...en.sets.filter((x) => x.type !== "w")];
+        save("active"); rerender(ei); toast(`Added ${ws.length} warm-up sets`);
+      })).catch((err) => { console.error(err); toast("Could not open warm-up"); });
+      return;
     }
     if (act === "plates") { const w = en.sets.find((x) => !x.done && +x.w)?.w || en.sets.find((x) => +x.w)?.w || lastSets(en.slug)?.sets[0]?.w || 60; plateSheet(+w); return; }
     if (act === "swap") return swapSheet(ei);

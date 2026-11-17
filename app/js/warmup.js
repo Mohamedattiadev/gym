@@ -2,7 +2,7 @@
 // session (#/warmup/w/<id>, #/warmup/s), muscle primers, ramp-up calculator, cool-down (#/warmup/cool).
 // Content: data/guide/warmups.json (en/tr/ar). Lazy-loaded by the router.
 import { S, save } from "./store.js";
-import { $, esc, ic, haptic, beep, toast, selectIn, indicate, openSheet } from "./ui.js";
+import { $, $$, esc, ic, haptic, beep, toast, selectIn, indicate, openSheet, closeSheet } from "./ui.js";
 import { BY, lastSets } from "./data.js";
 import { warmupSets } from "./calc.js";
 import { setTop, go, fillIll } from "./main.js";
@@ -45,6 +45,42 @@ const buildList = (w, title, ids) => ({ title, items: ids.map((id) => item(w, id
 
 /** Play a given list of drills (e.g. joint warm-up from the exercise page), then go back to `back`. */
 export async function playDrills(title, ids, back) { const w = await load(); play(buildList(w, title, ids), back); }
+
+/* ---------------- per-exercise warm-up (session "Warm-up" button) ---------------- */
+/** Drills for the joints an exercise loads: area of its primary muscles, clip/figure drills first. */
+export function drillsFor(w, ex, n = 2) {
+  const score = {}; (ex.primary || []).forEach((m) => { const a = w.muscleArea?.[m]; if (a) score[a] = (score[a] || 0) + 2; });
+  (ex.secondary || []).forEach((m) => { const a = w.muscleArea?.[m]; if (a) score[a] = (score[a] || 0) + 1; });
+  const areas = Object.entries(score).sort((a, b) => b[1] - a[1]).map(([a]) => a);
+  const vis = (id) => (w.drills[id]?.clip?.file ? 2 : w.drills[id]?.fig ? 1 : 0);
+  const out = [];
+  for (const a of areas) for (const id of [...(w.areas?.[a]?.drills || [])].sort((x, y) => vis(y) - vis(x))) if (out.length < n && !out.includes(id) && w.drills[id]) out.push(id);
+  return { ids: out, area: areas[0] };
+}
+const thumb = (d) => d.clip?.file ? `<video src="media/clips/${esc(d.clip.file)}" autoplay muted loop playsinline preload="metadata"></video>`
+  : d.fig ? `<img src="media/figures/${esc(d.fig)}.webp" alt="" class="fig">` : `<div class="ill" data-ill="warmup"></div>`;
+/**
+ * Sheet for one exercise in the live session: 1-2 joint drills (looping clip/figure) + ramp-up sets.
+ * `work` = working weight if known; `onAdd(sets)` puts the ramp-up sets in front of the work sets.
+ */
+export async function exerciseSheet(ex, work, onAdd) {
+  const w = await load(); if (!w.drills) return toast("Could not load");
+  const { ids, area } = drillsFor(w, ex), u = S.settings.unit;
+  openSheet(`<h3 style="margin-bottom:2px">Warm up · ${esc(ex.name)}</h3><div class="dim small" style="margin-bottom:12px">${esc(L(w.areas?.[area]?.name) || "")}${ids.length ? " · tap a move to play it with a timer" : ""}</div>
+    ${ids.length ? `<div class="xwarm">${ids.map((id) => { const d = w.drills[id]; return `<button class="xw" data-id="${id}"><div class="v">${thumb(d)}</div><b>${esc(L(d.name))}</b><span>${esc(L(d.reps) || L(d.cue))}</span></button>`; }).join("")}</div>` : ""}
+    <div class="row between" style="margin:14px 0 8px"><b>Ramp-up sets</b><span class="dim tiny">light, far from failure</span></div>
+    <div class="row" style="gap:8px;margin-bottom:8px"><div class="field" style="margin:0;flex:1"><label for="xwKg">Working weight (${u})</label><input id="xwKg" type="number" inputmode="decimal" min="0" step="0.5" value="${+work || ""}" placeholder="e.g. 60"></div></div>
+    <div id="xwRamp"></div>
+    <button class="btn primary block" id="xwAdd" style="margin-top:12px">${ic("plus", "sm")} Add to sets</button>`, (el) => {
+    fillIll(el);
+    const draw = () => { const kg = +$("#xwKg", el).value, ws = kg ? warmupSets(kg, ex) : [];
+      $("#xwRamp", el).innerHTML = !kg ? `<div class="dim small">Enter the weight for your work sets.</div>` : ws.length ? `<div class="rsets">${ws.map((s, i) => `<div><span class="dim tiny">Set ${i + 1}</span><b class="num">${s.w}${u}</b><span class="num">× ${s.r}</span></div>`).join("")}</div>` : `<div class="dim small">Light enough — no ramp-up sets needed.</div>`;
+      $("#xwAdd", el).disabled = !ws.length; return ws; };
+    $("#xwKg", el).oninput = draw; draw();
+    $("#xwAdd", el).onclick = () => { const ws = draw(); if (!ws.length) return; closeSheet(); onAdd(ws); };
+    $$(".xw", el).forEach((b) => (b.onclick = () => { closeSheet(); play(buildList(w, `Warm up · ${ex.name}`, [b.dataset.id, ...ids.filter((x) => x !== b.dataset.id)]), location.hash); }));
+  }, { half: true });
+}
 
 /* ---------------- hub ---------------- */
 let Q = null; // current player queue {title, items, i, back, slugs, cool}
