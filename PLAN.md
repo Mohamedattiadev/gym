@@ -193,6 +193,8 @@ Dropped (too much): RIR per set, Sunday check-in, exercise of the week on Home
 - Clips: yt-dlp download was blocked (YouTube 403 and the auto-mode permission check), so clips use the fallback: tap "Watch demo" → youtube-nocookie embed of only start–end + credit link. To host offline later: put `media/clips/<file>.mp4` and set `clip.file` — the player already prefers it.
 - Clips now hosted offline: media/clips/<drill>.mp4 (13, 720p except goblet-squat-hold 360p, ~18 MB; yt-dlp `player_client=web_embedded` gives 720p, `mweb` only 360p), boundaries checked frame by frame; warmups.json `clip.file` set.
 - Session "Warm-up" button per exercise → half sheet (`exerciseSheet` in warmup.js): 1-2 drills for the joints the exercise loads (looping clip/figure, tap = player with timer) + ramp-up calculator + "Add to sets". Button is highlighted (`warm-hint`) on the first exercise of its muscles in the session until a set is done.
+- Player has Video | 3D | Figure: 3D = view3d.js `mount3d` with the drill's `muscles` painted, Front/Side/Back (angle auto: side if the drill has a `move`, back if most primary muscles are back muscles), motion for 5 exact drills (jumping_jack, squat, lunge, glute_bridge, calf_raise). Every drill lists primary · secondary muscles.
+- Clips: 19 drills with real video (Jeff, Squat University, Jeremy Ethier; owner-approved channels only, each boundary checked frame by frame). Without video (figure + 3D only): 5 cardio drills, light arm pump, scap push-up, inchworm, bodyweight squat, walking lunge, ankle circles, and the 5 static stretches - no exact segment found on the approved channels.
 
 ## Notes (2026-11-17, session 7)
 - Merged `warmups` (block 20) into main, worktree removed. sw v15.
